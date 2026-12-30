@@ -1,0 +1,587 @@
+/* =========================================================================
+   04MTIC · B-LEARNING & FLIPPED CLASSROOM EVA EXTENSIONS
+   (Inherits VIU institutional palette, typography & DUA tokens from app.css)
+   ========================================================================= */
+
+.eva-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(1.1rem, 3vw, 2.2rem);
+}
+
+.eva-section {
+  padding: clamp(3rem, 5.5vw, 4.8rem) 0;
+}
+
+.eva-section-tinted {
+  background: var(--oatmeal);
+  border-top: 1px solid var(--sage-line);
+  border-bottom: 1px solid var(--sage-line);
+}
+
+.eva-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 0.65rem;
+}
+
+.eva-title {
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+  color: var(--charcoal);
+}
+
+.eva-lead {
+  font-size: 1.02rem;
+  color: var(--quiet);
+  max-width: 68ch;
+  margin: 0;
+  line-height: 1.72;
+}
+
+/* 4-Phase Flipped Classroom Stepper */
+.flipped-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.flipped-card {
+  background: var(--surface);
+  border: 1px solid var(--sage-line);
+  border-top: 4px solid var(--brand);
+  border-radius: 10px;
+  padding: 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.flipped-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-soft);
+}
+
+.flipped-card.is-done {
+  border-top-color: #168f7f;
+}
+
+.flipped-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.flipped-num {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--brand);
+  line-height: 1;
+}
+
+.flipped-card.is-done .flipped-num {
+  color: #168f7f;
+}
+
+.flipped-moment-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(224, 74, 20, 0.1);
+  color: var(--brand);
+}
+
+.flipped-card.is-aula .flipped-moment-pill {
+  background: rgba(22, 143, 127, 0.14);
+  color: #168f7f;
+}
+
+.flipped-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  color: var(--quiet);
+}
+
+.flipped-meta-tag {
+  background: var(--oatmeal);
+  border: 1px solid var(--sage-line);
+  border-radius: 6px;
+  padding: 0.22rem 0.52rem;
+  font-weight: 600;
+}
+
+.flipped-actions {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  border-top: 1px dashed var(--sage-line);
+}
+
+/* 8-Section Constanza Roadmap */
+.constanza-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.1rem;
+  margin-top: 1.6rem;
+}
+
+.constanza-card {
+  background: var(--surface);
+  border: 1px solid var(--sage-line);
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  text-align: left;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.constanza-card:hover {
+  border-color: var(--brand);
+  transform: translateY(-2px);
+}
+
+.constanza-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.constanza-card h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.08rem;
+  line-height: 1.25;
+  color: var(--charcoal);
+}
+
+.constanza-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--quiet);
+  line-height: 1.55;
+}
+
+/* Sub-page Editorial Hero Banner */
+.eva-page-banner {
+  background: linear-gradient(135deg, #2a140c 0%, #441c0e 58%, #6c2810 100%);
+  color: #faf6f0;
+  padding: clamp(5.8rem, 8vw, 7.2rem) 0 clamp(2.6rem, 4.5vw, 3.6rem);
+  border-bottom: 3px solid var(--gold);
+}
+
+.eva-page-banner .eva-kicker {
+  color: var(--gold);
+}
+
+.eva-page-banner .eva-title {
+  color: #ffffff;
+}
+
+.eva-page-banner .eva-lead {
+  color: rgba(250, 246, 240, 0.84);
+}
+
+/* Videos + Edpuzzle Cards */
+.video04-card {
+  background: var(--surface);
+  border: 1px solid var(--sage-line);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 2rem;
+}
+
+.video04-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 0;
+}
+
+@media (max-width: 920px) {
+  .video04-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.video04-media {
+  background: #140c09;
+  color: #faf6f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.video04-poster-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  background: #120b08;
+}
+
+.video04-poster-wrap img,
+.video04-poster-wrap video,
+.video04-poster-wrap iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  display: block;
+}
+
+.video04-status-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 10, 8, 0.28) 0%, rgba(16, 10, 8, 0.84) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.25rem;
+  gap: 0.45rem;
+}
+
+.video04-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.acts-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.act-row {
+  display: grid;
+  grid-template-columns: 98px 1fr;
+  gap: 0.65rem;
+  padding: 0.55rem 0.72rem;
+  border-radius: 8px;
+  background: var(--oatmeal);
+  border: 1px solid var(--sage-line);
+  font-size: 0.83rem;
+}
+
+.act-time {
+  font-weight: 800;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+
+.edpuzzle-box {
+  background: rgba(224, 74, 20, 0.06);
+  border: 1px solid rgba(224, 74, 20, 0.28);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.edpuzzle-pause-item {
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed var(--sage-line);
+  font-size: 0.84rem;
+}
+
+.edpuzzle-pause-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Genially Timeline Interactive Stage */
+.genially-frame-shell {
+  background: var(--surface);
+  border: 1px solid var(--sage-line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.genially-embed-ratio {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #1c120d;
+}
+
+.genially-embed-ratio iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.timeline-track {
+  display: flex;
+  gap: 0.65rem;
+  overflow-x: auto;
+  padding: 0.4rem 0 0.9rem;
+}
+
+.timeline-node-btn {
+  flex: 1 0 158px;
+  background: var(--surface);
+  border: 2px solid var(--sage-line);
+  border-radius: 10px;
+  padding: 0.8rem 0.9rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  transition: all 0.2s ease;
+}
+
+.timeline-node-btn.active {
+  border-color: var(--brand);
+  background: rgba(224, 74, 20, 0.08);
+}
+
+.timeline-node-btn.solved {
+  border-color: #168f7f;
+}
+
+.timeline-stage-card {
+  background: var(--surface);
+  border: 1px solid var(--sage-line);
+  border-radius: 12px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 1.6rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 880px) {
+  .timeline-stage-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+.curious-callout {
+  background: rgba(242, 183, 73, 0.16);
+  border-left: 4px solid var(--gold-deep);
+  border-radius: 8px;
+  padding: 0.9rem 1.05rem;
+  font-size: 0.9rem;
+}
+
+.option-btn {
+  width: 100%;
+  text-align: left;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--sage-line);
+  background: var(--surface);
+  color: var(--charcoal);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.18s ease;
+}
+
+.option-btn:hover {
+  border-color: var(--brand);
+}
+
+.option-btn.correct {
+  border-color: #168f7f;
+  background: rgba(22, 143, 127, 0.14);
+}
+
+.option-btn.wrong {
+  border-color: #c93b2b;
+  background: rgba(201, 59, 43, 0.12);
+}
+
+/* Coomey & Stephenson 2x2 Quadrant Grid */
+.quadrant-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+@media (max-width: 720px) {
+  .quadrant-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.quadrant-cell {
+  background: var(--surface);
+  border: 1.5px solid var(--sage-line);
+  border-radius: 12px;
+  padding: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.quadrant-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+/* Responsive academic comparison table */
+.eva-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--sage-line);
+  border-radius: 12px;
+  background: var(--surface);
+  margin-top: 1.35rem;
+}
+
+.eva-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.eva-table th,
+.eva-table td {
+  padding: 0.95rem 1.05rem;
+  text-align: left;
+  border-bottom: 1px solid var(--sage-line);
+  vertical-align: top;
+}
+
+.eva-table th {
+  background: var(--oatmeal);
+  font-family: var(--display);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--charcoal);
+}
+
+.eva-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Heritage Interactive Pledge */
+.pledge-list {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+}
+
+.pledge-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--sage-line);
+  background: var(--surface);
+  text-align: left;
+  font-size: 0.92rem;
+  color: var(--charcoal);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.pledge-item.checked {
+  border-color: #168f7f;
+  background: rgba(22, 143, 127, 0.09);
+}
+
+/* Buttons */
+.eva-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.18rem;
+  border-radius: 6px;
+  border: none;
+  background: var(--brand);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.86rem;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.eva-btn-primary:hover {
+  background: var(--brand-deep);
+  transform: translateY(-1px);
+}
+
+.eva-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.68rem 1.08rem;
+  border-radius: 6px;
+  border: 1.5px solid var(--sage-line);
+  background: var(--surface);
+  color: var(--charcoal);
+  font-weight: 700;
+  font-size: 0.84rem;
+  transition: border-color 0.18s ease;
+}
+
+.eva-btn-outline:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+/* Greek Capitals 3-way Comparison Strip */
+.capitals-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.15rem;
+}
+
+.capital-mini-card {
+  background: var(--surface);
+  border: 1px solid var(--sage-line);
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.capital-mini-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 6px;
+}

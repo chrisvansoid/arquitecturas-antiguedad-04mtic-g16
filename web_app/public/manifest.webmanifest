@@ -1,0 +1,22 @@
+{
+  "name": "Patrimonio de la Antigüedad · EVA Flipped Classroom (04MTIC)",
+  "short_name": "Patrimonio 04MTIC",
+  "description": "Entorno Virtual de Aprendizaje B-Learning / Flipped Classroom · 1.º ESO Geografía e Historia · Grupo 16 · VIU",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf6f0",
+  "theme_color": "#e04a14",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
