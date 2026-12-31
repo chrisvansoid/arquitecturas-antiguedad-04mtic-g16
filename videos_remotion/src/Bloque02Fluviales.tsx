@@ -224,8 +224,7 @@ export const Bloque02Fluviales: React.FC<BloqueVideoProps> = ({ voiceSrc }) => {
     <AbsoluteFill style={{ backgroundColor: PALETTE.darkBg }}>
       <Track name="Audio">
         <AudioBed04
-          musicSrc="audio/bloque_02_music_sfx.mp3"
-          musicLoopSec={82}
+          musicSrc="audio/bed_02_5min.mp3"
           voiceSrc={voiceSrc || undefined}
         />
       </Track>

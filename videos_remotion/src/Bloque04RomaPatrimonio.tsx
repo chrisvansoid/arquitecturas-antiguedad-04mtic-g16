@@ -57,13 +57,13 @@ const ArchPhysicsScene: React.FC = () => {
         <div style={{ fontFamily: DISPLAY_FONT, fontSize: 32, fontWeight: 700, color: PALETTE.cream, marginTop: 6 }}>
           La Línea Recta Concentra el Peso
         </div>
-        <svg width={640} height={290} viewBox="0 0 640 290" style={{ width: "100%", marginTop: 14 }}>
-          <rect x={90} y={115} width={52} height={150} fill="#6E7B8C" />
-          <rect x={498} y={115} width={52} height={150} fill="#6E7B8C" />
+        <svg width={640} height={310} viewBox="0 0 640 310" style={{ width: "100%", marginTop: 14 }}>
+          <rect x={90} y={115} width={52} height={140} fill="#6E7B8C" />
+          <rect x={498} y={115} width={52} height={140} fill="#6E7B8C" />
           <rect x={70} y={76} width={500} height={42} fill="#8D99A8" stroke={PALETTE.cobalt} strokeWidth={3} />
           <line x1={320} y1={24} x2={320} y2={68} stroke={PALETTE.coral} strokeWidth={6} />
           <polygon points="306,62 320,82 334,62" fill={PALETTE.coral} />
-          <text x={320} y={195} textAnchor="middle" fill={PALETTE.coral} fontFamily={BODY_FONT} fontSize={20} fontWeight={800}>
+          <text x={320} y={295} textAnchor="middle" fill={PALETTE.coral} fontFamily={BODY_FONT} fontSize={19} fontWeight={800}>
             TENSIÓN AL CENTRO SI EL VANO ES MUY ANCHO
           </text>
         </svg>
@@ -85,10 +85,10 @@ const ArchPhysicsScene: React.FC = () => {
           Dovelas + Piedra Clave Reparten el Empuje
         </div>
 
-        <svg width={760} height={330} viewBox="0 0 760 330" style={{ width: "100%", marginTop: 12 }}>
+        <svg width={760} height={360} viewBox="0 0 760 360" style={{ width: "100%", marginTop: 12 }}>
           {/* Piers */}
-          <rect x={115} y={180} width={96} height={130} fill="#7B6A58" stroke={PALETTE.amber} strokeWidth={3} />
-          <rect x={549} y={180} width={96} height={130} fill="#7B6A58" stroke={PALETTE.amber} strokeWidth={3} />
+          <rect x={115} y={180} width={96} height={124} fill="#7B6A58" stroke={PALETTE.amber} strokeWidth={3} />
+          <rect x={549} y={180} width={96} height={124} fill="#7B6A58" stroke={PALETTE.amber} strokeWidth={3} />
           {/* Semicircular Arch Ring (Voussoirs) */}
           <path
             d="M 163 180 A 217 150 0 0 1 597 180"
@@ -111,7 +111,7 @@ const ArchPhysicsScene: React.FC = () => {
             <polygon points="150,208 162,235 176,208" fill={PALETTE.teal} />
             <path d="M 430 48 Q 560 72 598 215" fill="none" stroke={PALETTE.teal} strokeWidth={5} strokeDasharray="10 6" />
             <polygon points="584,208 598,235 610,208" fill={PALETTE.teal} />
-            <text x={380} y={248} textAnchor="middle" fill={PALETTE.teal} fontFamily={BODY_FONT} fontSize={21} fontWeight={800}>
+            <text x={380} y={344} textAnchor="middle" fill={PALETTE.teal} fontFamily={BODY_FONT} fontSize={20} fontWeight={800}>
               PESO DESVIADO HACIA LOS PILARES LATERALES
             </text>
           </g>
@@ -233,8 +233,7 @@ export const Bloque04RomaPatrimonio: React.FC<BloqueVideoProps> = ({ voiceSrc })
     <AbsoluteFill style={{ backgroundColor: PALETTE.darkBg }}>
       <Track name="Audio">
         <AudioBed04
-          musicSrc="audio/bloque_04_music_sfx.mp3"
-          musicLoopSec={86}
+          musicSrc="audio/bed_04_5min.mp3"
           voiceSrc={voiceSrc || undefined}
         />
       </Track>

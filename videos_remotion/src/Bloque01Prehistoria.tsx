@@ -330,8 +330,7 @@ export const Bloque01Prehistoria: React.FC<BloqueVideoProps> = ({ voiceSrc }) =>
     <AbsoluteFill style={{ backgroundColor: PALETTE.darkBg }}>
       <Track name="Audio">
         <AudioBed04
-          musicSrc="audio/bloque_01_v2_music_sfx.mp3"
-          musicLoopSec={77}
+          musicSrc="audio/bed_01_5min.mp3"
           voiceSrc={voiceSrc || undefined}
         />
       </Track>

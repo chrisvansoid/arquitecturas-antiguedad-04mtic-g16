@@ -11,18 +11,10 @@ import {
   useVideoConfig,
 } from "remotion";
 import { Audio, Video } from "@remotion/media";
-import { loadFont as loadCinzel } from "@remotion/google-fonts/Cinzel";
-import { loadFont as loadPlusJakarta } from "@remotion/google-fonts/PlusJakartaSans";
 
-export const { fontFamily: DISPLAY_FONT } = loadCinzel("normal", {
-  weights: ["600", "700"],
-  subsets: ["latin"],
-});
+export const DISPLAY_FONT = '"Palatino Linotype", "Book Antiqua", Georgia, serif';
 
-export const { fontFamily: BODY_FONT } = loadPlusJakarta("normal", {
-  weights: ["400", "600", "700", "800"],
-  subsets: ["latin"],
-});
+export const BODY_FONT = '"Segoe UI", system-ui, -apple-system, sans-serif';
 
 export const PALETTE = {
   brand: "#E04A14",
@@ -520,34 +512,31 @@ export const LoopedClipStage: React.FC<{
 // -----------------------------------------------------------------------------
 export const AudioBed04: React.FC<{
   musicSrc: string;
-  musicLoopSec: number;
   voiceSrc?: string;
-}> = ({ musicSrc, musicLoopSec, voiceSrc }) => {
+}> = ({ musicSrc, voiceSrc }) => {
   const { fps, durationInFrames } = useVideoConfig();
 
   return (
     <>
-      <Loop durationInFrames={Math.round(musicLoopSec * fps)}>
-        <Audio
-          src={staticFile(musicSrc)}
-          volume={(f) => {
-            const fadeOutStart = Math.max(0, durationInFrames - Math.round(2.5 * fps));
-            if (f < Math.round(1.0 * fps)) {
-              return interpolate(f, [0, Math.round(1.0 * fps)], [0.05, 0.16], {
-                extrapolateLeft: "clamp",
-                extrapolateRight: "clamp",
-              });
-            }
-            if (f > fadeOutStart) {
-              return interpolate(f, [fadeOutStart, durationInFrames], [0.16, 0], {
-                extrapolateLeft: "clamp",
-                extrapolateRight: "clamp",
-              });
-            }
-            return 0.16;
-          }}
-        />
-      </Loop>
+      <Audio
+        src={staticFile(musicSrc)}
+        volume={(f) => {
+          const fadeOutStart = Math.max(0, durationInFrames - Math.round(2.5 * fps));
+          if (f < Math.round(1.0 * fps)) {
+            return interpolate(f, [0, Math.round(1.0 * fps)], [0.05, 0.16], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            });
+          }
+          if (f > fadeOutStart) {
+            return interpolate(f, [fadeOutStart, durationInFrames], [0.16, 0], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            });
+          }
+          return 0.16;
+        }}
+      />
       {voiceSrc && (
         <Sequence from={0} layout="none">
           <Audio src={staticFile(voiceSrc)} volume={1.0} />
