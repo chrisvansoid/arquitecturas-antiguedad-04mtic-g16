@@ -1,16 +1,15 @@
 {
-  "name": "arquitecturas-antiguedad-04mtic-g16",
-  "version": "1.0.0",
+  "name": "patrimonio-antiguedad-04mtic-g16",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Entorno Virtual de Aprendizaje (EVA) B-Learning y Flipped Classroom — Arquitecturas de la Antigüedad (1.º ESO · Geografía e Historia · Grupo 16 · 04MTIC · VIU)",
+  "description": "Entorno Virtual de Aprendizaje (EVA) B-Learning y Flipped Classroom — Un Viaje por el Patrimonio de la Antigüedad (1.º ESO · Geografía e Historia · Grupo 16 · 04MTIC · VIU)",
   "scripts": {
     "dev": "vite --host",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host"
   },
   "dependencies": {
-    "@google/model-viewer": "^4.0.0",
     "lucide-react": "^0.469.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

@@ -1,8 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { App } from "./App";
-import "./styles/app.css";
-import "./styles/eva04.css";
+import "./styles/eva04_fresh.css";
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {

@@ -1,4 +1,4 @@
-const CACHE_NAME = "patrimonio-04mtic-v1";
+const CACHE_NAME = "patrimonio-04mtic-v2-original";
 const PRECACHE = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
