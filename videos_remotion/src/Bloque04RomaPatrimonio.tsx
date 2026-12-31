@@ -1,32 +1,86 @@
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, Sequence, Track, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, interpolate, Sequence, spring, Track, useCurrentFrame, useVideoConfig } from "remotion";
 import {
+  AntiquityMapFlyover,
   AudioBed04,
   BODY_FONT,
   DISPLAY_FONT,
   DuaCaptionsBar,
-  EdpuzzlePauseOverlay,
-  LoopedClipStage,
+  DynamicWatercolorShot,
   PALETTE,
+  SplitShowcaseStage,
   SummaryChecklistStage,
   TopFlippedBar,
 } from "./components/EduMotionKit";
-import { CAPTIONS_B4, CHAPTERS_B4 } from "./data/captions04";
 import type { BloqueVideoProps } from "./Bloque01Prehistoria";
+import {
+  buildActTimings,
+  buildAudioClips,
+  buildChapters,
+  buildSyncedCaptions,
+  splitActBeats,
+} from "./utils/timing";
+
+const DEFAULT_ACT_DURATIONS_B4 = [52, 57, 53, 57, 61];
+
+const B4_CHAPTER_LABELS = [
+  "1. Ingeniería",
+  "2. Coliseo",
+  "3. Bóvedas",
+  "4. Segovia",
+  "5. Guardianes",
+];
+
+const B4_ACT_CAPTIONS: { text: string; highlight?: string }[][] = [
+  [
+    { text: "¿Cómo desalojar un estadio de cincuenta mil espectadores en quince minutos hace dos mil años?", highlight: "cincuenta mil espectadores" },
+    { text: "Con pura ingeniería romana. Soy Clío y en este último bloque llegamos a Roma y a Hispania romana.", highlight: "Roma y a Hispania" },
+    { text: "Los romanos sumaron a la belleza griega un espíritu práctico: ciudades cómodas, conectadas y resistentes.", highlight: "espíritu práctico" },
+    { text: "Mientras Grecia perfeccionó la línea recta, Roma revolucionó la arquitectura con arcos, bóvedas y hormigón.", highlight: "arcos, bóvedas y hormigón" },
+  ],
+  [
+    { text: "Nuestro primer monumento romano es el Coliseo, inaugurado en el año ochenta después de Cristo.", highlight: "Coliseo" },
+    { text: "Un gigantesco anfiteatro ovalado destinado al ocio ciudadano, con ochenta accesos numerados.", highlight: "ochenta accesos" },
+    { text: "En sus fachadas y diagrama de fuerzas destaca el arco de medio punto formado por dovelas en cuña.", highlight: "arco de medio punto" },
+    { text: "Cerrado arriba por la piedra clave, desvía el peso hacia los pilares laterales en lugar de partir el centro.", highlight: "piedra clave" },
+    { text: "Superponiendo pisos de arcadas, los romanos levantaron fachadas enormes, abiertas y muy resistentes.", highlight: "pisos de arcadas" },
+  ],
+  [
+    { text: "¿Qué ocurre si prolongas un arco de medio punto a lo largo de un pasillo? Nace la bóveda de cañón.", highlight: "bóveda de cañón" },
+    { text: "¿Y si cruzas perpendicularmente dos bóvedas de cañón? Surge la bóveda de arista.", highlight: "bóveda de arista" },
+    { text: "La Basílica de Majencio y Constantino (312 d. C.) era un colosal edificio civil para juicios y comercio.", highlight: "Basílica de Majencio" },
+    { text: "Sus techos abovedados llevaban profundos casetones geométricos para aligerar toneladas de peso.", highlight: "casetones geométricos" },
+    { text: "Siglos después, estas técnicas inspirarían iglesias, catedrales y grandes edificios públicos de Europa.", highlight: "iglesias, catedrales" },
+  ],
+  [
+    { text: "Esa ingeniería transformó la península ibérica durante la romanización de Hispania con obras públicas útiles.", highlight: "Hispania" },
+    { text: "Nuestra décima obra es el Acueducto de Segovia, joya de la ingeniería hidráulica romana.", highlight: "Acueducto de Segovia" },
+    { text: "¿Cómo llevar agua limpia quince kilómetros sin bombas eléctricas? Con una pendiente exacta por gravedad.", highlight: "por gravedad" },
+    { text: "El agua avanzaba por el canal superior llamado specus sobre dos pisos de arcos de medio punto.", highlight: "specus" },
+    { text: "Más de veinte mil sillares de granito encajados a hueso, sin cemento, siguen en pie tras casi dos mil años.", highlight: "veinte mil sillares" },
+  ],
+  [
+    { text: "Hemos recorrido diez monumentos extraordinarios, desde un dolmen neolítico hasta el Acueducto de Segovia.", highlight: "diez monumentos" },
+    { text: "Si desaparecieran, no perderíamos piedras viejas: perderíamos la memoria colectiva de la humanidad.", highlight: "memoria colectiva" },
+    { text: "El patrimonio es frágil ante el tiempo, la contaminación, conflictos, abandono o malas intervenciones.", highlight: "contaminación" },
+    { text: "Todos somos guardianes del patrimonio: respeta las normas, no dañes ni ensucies y comparte lo que sabes.", highlight: "guardianes del patrimonio" },
+    { text: "Te espera la línea de tiempo en Genially y el reto Wayground en clase. ¡Conservar es regalar historia!", highlight: "Genially" },
+  ],
+];
 
 // -----------------------------------------------------------------------------
-// CUSTOM SVG 1: Dintel Griego (Línea Recta) vs. Arco Romano de Dovelas (Curva)
+// PROCEDURAL MOTION SCENE A: Lintel vs Semicircular Arch Physics
 // -----------------------------------------------------------------------------
 const ArchPhysicsScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const keystoneY = interpolate(frame, [Math.round(3 * fps), Math.round(7 * fps)], [-95, 0], {
+  const keystoneY = interpolate(frame, [Math.round(0.6 * fps), Math.round(2.4 * fps)], [-95, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.16, 1, 0.3, 1),
   });
-  const arrowsOp = interpolate(frame, [Math.round(7.5 * fps), Math.round(9.5 * fps)], [0, 1], {
+  const arrowsOp = interpolate(frame, [Math.round(2.5 * fps), Math.round(3.5 * fps)], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -34,85 +88,58 @@ const ArchPhysicsScene: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
-        background: "radial-gradient(circle at 50% 42%, #2B1510 0%, #11131C 62%, #07090F 100%)",
-        padding: "118px 64px 146px",
+        background: "radial-gradient(circle at 50% 42%, #2E1610 0%, #11131C 62%, #07090F 100%)",
+        padding: "106px 58px 136px",
         display: "grid",
         gridTemplateColumns: "0.9fr 1.1fr",
-        gap: 34,
+        gap: 32,
         alignItems: "center",
       }}
     >
-      {/* Left: Straight Lintel Limitation */}
-      <div
-        style={{
-          padding: "28px 30px",
-          borderRadius: 22,
-          backgroundColor: "rgba(14, 17, 26, 0.90)",
-          borderTop: "5px solid #5CA8FF",
-        }}
-      >
-        <div style={{ fontFamily: BODY_FONT, fontSize: 16, fontWeight: 800, color: PALETTE.cobalt, letterSpacing: "0.14em" }}>
-          ARQUITECTURA ADINTELADA (GRECIA)
+      <div style={{ padding: "26px 28px", borderRadius: 22, backgroundColor: "rgba(14, 17, 26, 0.92)", borderTop: `5px solid ${PALETTE.cobalt}` }}>
+        <div style={{ fontFamily: BODY_FONT, fontSize: 15, fontWeight: 900, color: PALETTE.cobalt, letterSpacing: "0.14em" }}>
+          LÍNEA RECTA · LÍMITE DEL DINTEL
         </div>
-        <div style={{ fontFamily: DISPLAY_FONT, fontSize: 32, fontWeight: 700, color: PALETTE.cream, marginTop: 6 }}>
-          La Línea Recta Concentra el Peso
+        <div style={{ fontFamily: DISPLAY_FONT, fontSize: 32, fontWeight: 700, color: PALETTE.cream, marginTop: 4 }}>
+          El Peso Concentra Tensión al Centro
         </div>
-        <svg width={640} height={310} viewBox="0 0 640 310" style={{ width: "100%", marginTop: 14 }}>
+        <svg viewBox="0 0 640 310" style={{ width: "100%", marginTop: 12 }}>
           <rect x={90} y={115} width={52} height={140} fill="#6E7B8C" />
           <rect x={498} y={115} width={52} height={140} fill="#6E7B8C" />
           <rect x={70} y={76} width={500} height={42} fill="#8D99A8" stroke={PALETTE.cobalt} strokeWidth={3} />
-          <line x1={320} y1={24} x2={320} y2={68} stroke={PALETTE.coral} strokeWidth={6} />
-          <polygon points="306,62 320,82 334,62" fill={PALETTE.coral} />
-          <text x={320} y={295} textAnchor="middle" fill={PALETTE.coral} fontFamily={BODY_FONT} fontSize={19} fontWeight={800}>
-            TENSIÓN AL CENTRO SI EL VANO ES MUY ANCHO
+          <path d="M320,76 L312,96 L326,108 L318,118" stroke={PALETTE.coral} strokeWidth={5} fill="none" />
+          <line x1={320} y1={20} x2={320} y2={66} stroke={PALETTE.coral} strokeWidth={6} />
+          <polygon points="306,60 320,80 334,60" fill={PALETTE.coral} />
+          <text x={320} y={294} textAnchor="middle" fill={PALETTE.coral} fontFamily={BODY_FONT} fontSize={19} fontWeight={900}>
+            SI EL HUECO ES MUY ANCHO, LA VIGA SE FRACTURA
           </text>
         </svg>
       </div>
 
-      {/* Right: Roman Semicircular Arch with Voussoirs & Keystone */}
-      <div
-        style={{
-          padding: "28px 30px",
-          borderRadius: 22,
-          backgroundColor: "rgba(16, 18, 28, 0.94)",
-          borderTop: "5px solid #F4C15D",
-        }}
-      >
-        <div style={{ fontFamily: BODY_FONT, fontSize: 16, fontWeight: 800, color: PALETTE.gold, letterSpacing: "0.14em" }}>
+      <div style={{ padding: "26px 28px", borderRadius: 22, backgroundColor: "rgba(16, 18, 28, 0.94)", borderTop: `5px solid ${PALETTE.gold}` }}>
+        <div style={{ fontFamily: BODY_FONT, fontSize: 15, fontWeight: 900, color: PALETTE.gold, letterSpacing: "0.14em" }}>
           REVOLUCIÓN ROMANA · ARCO DE MEDIO PUNTO
         </div>
-        <div style={{ fontFamily: DISPLAY_FONT, fontSize: 32, fontWeight: 700, color: PALETTE.cream, marginTop: 6 }}>
-          Dovelas + Piedra Clave Reparten el Empuje
+        <div style={{ fontFamily: DISPLAY_FONT, fontSize: 32, fontWeight: 700, color: PALETTE.cream, marginTop: 4 }}>
+          Dovelas + Piedra Clave Desvían el Empuje
         </div>
-
-        <svg width={760} height={360} viewBox="0 0 760 360" style={{ width: "100%", marginTop: 12 }}>
-          {/* Piers */}
+        <svg viewBox="0 0 760 360" style={{ width: "100%", marginTop: 10 }}>
           <rect x={115} y={180} width={96} height={124} fill="#7B6A58" stroke={PALETTE.amber} strokeWidth={3} />
           <rect x={549} y={180} width={96} height={124} fill="#7B6A58" stroke={PALETTE.amber} strokeWidth={3} />
-          {/* Semicircular Arch Ring (Voussoirs) */}
-          <path
-            d="M 163 180 A 217 150 0 0 1 597 180"
-            fill="none"
-            stroke="#C7A67B"
-            strokeWidth={54}
-            strokeDasharray="68 8"
-          />
-          {/* Animated Keystone */}
-          <g style={{ translate: `0px ${keystoneY}px` }}>
-            <polygon points="352,14 408,14 398,74 362,74" fill={PALETTE.gold} stroke="#1B120C" strokeWidth={3} />
-            <text x={380} y={108} textAnchor="middle" fill={PALETTE.gold} fontFamily={BODY_FONT} fontSize={20} fontWeight={800}>
+          <path d="M 163 180 A 217 150 0 0 1 597 180" fill="none" stroke="#C7A67B" strokeWidth={54} strokeDasharray="68 8" />
+          <g style={{ transform: `translateY(${keystoneY}px)` }}>
+            <polygon points="352,14 408,14 398,74 362,74" fill={PALETTE.brand} stroke={PALETTE.gold} strokeWidth={3} />
+            <text x={380} y={108} textAnchor="middle" fill={PALETTE.gold} fontFamily={BODY_FONT} fontSize={20} fontWeight={900}>
               PIEDRA CLAVE
             </text>
           </g>
-
-          {/* Load distribution arrows */}
           <g opacity={arrowsOp}>
-            <path d="M 330 48 Q 200 72 162 215" fill="none" stroke={PALETTE.teal} strokeWidth={5} strokeDasharray="10 6" />
+            <path d="M 330 48 Q 200 72 162 215" fill="none" stroke={PALETTE.teal} strokeWidth={5.5} strokeDasharray="10 6" />
             <polygon points="150,208 162,235 176,208" fill={PALETTE.teal} />
-            <path d="M 430 48 Q 560 72 598 215" fill="none" stroke={PALETTE.teal} strokeWidth={5} strokeDasharray="10 6" />
+            <path d="M 430 48 Q 560 72 598 215" fill="none" stroke={PALETTE.teal} strokeWidth={5.5} strokeDasharray="10 6" />
             <polygon points="584,208 598,235 610,208" fill={PALETTE.teal} />
-            <text x={380} y={344} textAnchor="middle" fill={PALETTE.teal} fontFamily={BODY_FONT} fontSize={20} fontWeight={800}>
-              PESO DESVIADO HACIA LOS PILARES LATERALES
+            <text x={380} y={344} textAnchor="middle" fill={PALETTE.teal} fontFamily={BODY_FONT} fontSize={20} fontWeight={900}>
+              PESO REPARTIDO HACIA LOS PILARES LATERALES
             </text>
           </g>
         </svg>
@@ -122,84 +149,59 @@ const ArchPhysicsScene: React.FC = () => {
 };
 
 // -----------------------------------------------------------------------------
-// CUSTOM SVG 2: Vault Geometry (Arco -> Bóveda de Cañón -> Bóveda de Arista)
+// PROCEDURAL MOTION SCENE B: Vault Geometry (Arco -> Cañón -> Arista)
 // -----------------------------------------------------------------------------
 const VaultGeometryScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
   const cards = [
-    {
-      step: "1. ARCO DE MEDIO PUNTO",
-      title: "Semicírculo de dovelas",
-      desc: "Abre grandes vanos y fachadas de varios pisos como el Coliseo.",
-      color: PALETTE.gold,
-      delay: 0.3,
-    },
-    {
-      step: "2. BÓVEDA DE CAÑÓN",
-      title: "Prolongación de un arco",
-      desc: "Cubre pasillos y grandes naves laterales con techo semicilíndrico continuo.",
-      color: PALETTE.teal,
-      delay: 1.2,
-    },
-    {
-      step: "3. BÓVEDA DE ARISTA",
-      title: "Cruce de 2 bóvedas de cañón",
-      desc: "Concentra el peso en cuatro puntos y abre interiores colosales como en Majencio.",
-      color: PALETTE.amber,
-      delay: 2.1,
-    },
+    { step: "1. ARCO DE MEDIO PUNTO", title: "Semicírculo de dovelas", desc: "Permite grandes vanos y fachadas de varios pisos como el Coliseo.", color: PALETTE.gold, delay: 0.2 },
+    { step: "2. BÓVEDA DE CAÑÓN", title: "Arco prolongado", desc: "Cubre pasillos y grandes naves laterales con techo semicilíndrico continuo.", color: PALETTE.teal, delay: 0.9 },
+    { step: "3. BÓVEDA DE ARISTA", title: "2 cañones cruzados", desc: "Concentra cargas en cuatro puntos y abre salas colosales como en Majencio.", color: PALETTE.amber, delay: 1.6 },
   ];
 
   return (
     <AbsoluteFill
       style={{
-        background: "radial-gradient(circle at 42% 45%, #241612 0%, #0E121B 62%, #06090F 100%)",
-        padding: "118px 66px 146px",
+        background: "radial-gradient(circle at 42% 45%, #261612 0%, #0E121B 62%, #06090F 100%)",
+        padding: "108px 60px 136px",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
-        gap: 24,
+        gap: 22,
       }}
     >
       <div>
-        <div style={{ fontFamily: BODY_FONT, fontSize: 18, fontWeight: 800, color: PALETTE.amber, letterSpacing: "0.18em" }}>
-          INGENIERÍA DE ESPACIOS INTERIORES · HORMIGÓN ROMANO
+        <div style={{ fontFamily: BODY_FONT, fontSize: 17, fontWeight: 900, color: PALETTE.amber, letterSpacing: "0.18em" }}>
+          HORMIGÓN ROMANO Y CUBIERTAS MONUMENTALES
         </div>
         <div style={{ fontFamily: DISPLAY_FONT, fontSize: 48, fontWeight: 700, color: PALETTE.cream, marginTop: 4 }}>
-          Del Arco a las Grandes Bóvedas Romanas
+          Del Arco a las Grandes Bóvedas de Majencio
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 24 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 22 }}>
         {cards.map((c) => {
-          const d = Math.round(c.delay * fps);
+          const pop = spring({ frame: Math.max(0, frame - Math.round(c.delay * fps)), fps, config: { damping: 14, stiffness: 150 } });
           return (
             <div
               key={c.step}
               style={{
-                padding: "30px 28px",
+                padding: "28px 26px",
                 borderRadius: 22,
-                backgroundColor: "rgba(15, 19, 28, 0.92)",
+                backgroundColor: "rgba(15, 19, 28, 0.94)",
                 borderTop: `6px solid ${c.color}`,
-                boxShadow: "0 18px 46px rgba(0,0,0,0.55)",
                 display: "flex",
                 flexDirection: "column",
-                gap: 12,
-                opacity: interpolate(frame, [d, d + 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-                translate: interpolate(frame, [d, d + 16], ["0px 24px", "0px 0px"], {
-                  extrapolateLeft: "clamp",
-                  extrapolateRight: "clamp",
-                  easing: Easing.bezier(0.16, 1, 0.3, 1),
-                }),
+                gap: 10,
+                opacity: pop,
+                transform: `translateY(${(1 - pop) * 26}px)`,
               }}
             >
-              <div style={{ fontFamily: BODY_FONT, fontSize: 15, fontWeight: 800, color: c.color, letterSpacing: "0.14em" }}>
-                {c.step}
-              </div>
+              <div style={{ fontFamily: BODY_FONT, fontSize: 14, fontWeight: 900, color: c.color, letterSpacing: "0.14em" }}>{c.step}</div>
               <div style={{ fontFamily: DISPLAY_FONT, fontSize: 30, fontWeight: 700, color: PALETTE.cream }}>{c.title}</div>
-              <div style={{ fontFamily: BODY_FONT, fontSize: 21, lineHeight: 1.48, color: "rgba(255,248,236,0.88)" }}>{c.desc}</div>
+              <div style={{ fontFamily: BODY_FONT, fontSize: 21, lineHeight: 1.46, color: PALETTE.cream }}>{c.desc}</div>
             </div>
           );
         })}
@@ -207,232 +209,292 @@ const VaultGeometryScene: React.FC = () => {
 
       <div
         style={{
-          padding: "16px 26px",
+          padding: "16px 24px",
           borderRadius: 14,
-          backgroundColor: "rgba(60, 224, 200, 0.14)",
-          border: "1.5px solid rgba(60, 224, 200, 0.5)",
+          backgroundColor: "rgba(45, 212, 191, 0.14)",
+          border: `1.5px solid ${PALETTE.teal}`,
           fontFamily: BODY_FONT,
           fontSize: 21,
           fontWeight: 700,
           color: PALETTE.teal,
         }}
       >
-        💡 Truco de ingeniería: los casetones octogonales rehundidos de la Basílica de Majencio aligeraban toneladas de peso.
+        💡 Truco de ingeniería: los casetones octogonales rehundidos aligeraban toneladas de peso en el techo.
       </div>
     </AbsoluteFill>
   );
 };
 
 // -----------------------------------------------------------------------------
-// MASTER COMPOSITION: BLOQUE 04 · ROMA, HISPANIA Y PATRIMONIO (5:00 = 7200 f)
+// PROCEDURAL MOTION SCENE C: Segovia Hydraulic Gravity Animation (SVG Specus)
 // -----------------------------------------------------------------------------
-export const Bloque04RomaPatrimonio: React.FC<BloqueVideoProps> = ({ voiceSrc }) => {
+const SegoviaHydraulicScene: React.FC = () => {
+  const frame = useCurrentFrame();
+  const dashOffset = -(frame * 3.2);
+
+  return (
+    <AbsoluteFill
+      style={{
+        background: "radial-gradient(circle at 50% 42%, #182734 0%, #0D141D 62%, #070A10 100%)",
+        padding: "106px 60px 136px",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        gap: 20,
+      }}
+    >
+      <div>
+        <div style={{ fontFamily: BODY_FONT, fontSize: 17, fontWeight: 900, color: PALETTE.cobalt, letterSpacing: "0.18em" }}>
+          INGENIERÍA HIDRÁULICA · 15 KM SIN BOMBAS ELÉCTRICAS
+        </div>
+        <div style={{ fontFamily: DISPLAY_FONT, fontSize: 46, fontWeight: 700, color: PALETTE.cream, marginTop: 4 }}>
+          Acueducto de Segovia: Pendiente Exacta por Gravedad
+        </div>
+      </div>
+
+      <div style={{ backgroundColor: "rgba(10, 16, 26, 0.92)", borderRadius: 24, border: "2px solid rgba(92,168,255,0.45)", padding: 26 }}>
+        <svg viewBox="0 0 1600 420" style={{ width: "100%", height: "auto" }}>
+          {/* Valley */}
+          <path d="M0,360 Q800,425 1600,360 L1600,420 L0,420 Z" fill="#5C4936" />
+
+          {/* Two tiers of granite arches */}
+          {[160, 390, 620, 850, 1080, 1310].map((x) => (
+            <g key={x}>
+              <rect x={x} y={245} width={40} height={135} fill="#BFB5A3" stroke="#362E25" strokeWidth={2} />
+              <path d={`M${x + 40},285 A95,62 0 0,1 ${x + 230},285`} fill="none" stroke="#BFB5A3" strokeWidth={28} />
+              <rect x={x + 8} y={142} width={24} height={106} fill="#CFC5B4" stroke="#362E25" strokeWidth={2} />
+              <path d={`M${x + 32},182 A99,52 0 0,1 ${x + 230},182`} fill="none" stroke="#CFC5B4" strokeWidth={22} />
+            </g>
+          ))}
+
+          {/* Top channel (Specus) gently sloping left -> right */}
+          <line x1={60} y1={108} x2={1540} y2={146} stroke="#E4DAC8" strokeWidth={34} strokeLinecap="round" />
+          <line
+            x1={66}
+            y1={104}
+            x2={1534}
+            y2={142}
+            stroke="#3DC4F2"
+            strokeWidth={16}
+            strokeDasharray="34 18"
+            strokeDashoffset={dashOffset}
+            strokeLinecap="round"
+          />
+
+          <text x={90} y={66} fill={PALETTE.cream} fontFamily={BODY_FONT} fontSize={23} fontWeight={900}>
+            MANANTIAL EN LA SIERRA
+          </text>
+          <text x={800} y={76} textAnchor="middle" fill="#3DC4F2" fontFamily={BODY_FONT} fontSize={24} fontWeight={900}>
+            CANAL SUPERIOR (SPECUS) · PENDIENTE ~1 % POR GRAVEDAD
+          </text>
+          <text x={1510} y={96} textAnchor="end" fill={PALETTE.gold} fontFamily={BODY_FONT} fontSize={23} fontWeight={900}>
+            CIUDAD DE SEGOVIA →
+          </text>
+        </svg>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// -----------------------------------------------------------------------------
+// MASTER COMPOSITION: BLOQUE 04 · ROMA, HISPANIA Y PATRIMONIO (DYNAMIC, NO PAUSES)
+// -----------------------------------------------------------------------------
+export const Bloque04RomaPatrimonio: React.FC<BloqueVideoProps> = ({
+  actDurationsSec = DEFAULT_ACT_DURATIONS_B4,
+  voiceFiles,
+}) => {
   const { fps } = useVideoConfig();
+  const { acts } = buildActTimings(actDurationsSec, fps);
+  const chapters = buildChapters(acts, B4_CHAPTER_LABELS);
+  const captions = buildSyncedCaptions(acts, B4_ACT_CAPTIONS);
+  const audioClips = buildAudioClips(acts, voiceFiles);
+
+  const a1 = splitActBeats(acts[0], [0.34, 0.32, 0.34]);
+  const a2 = splitActBeats(acts[1], [0.28, 0.42, 0.30]);
+  const a3 = splitActBeats(acts[2], [0.38, 0.32, 0.30]);
+  const a4 = splitActBeats(acts[3], [0.24, 0.26, 0.28, 0.22]);
+  const a5 = splitActBeats(acts[4], [0.30, 0.36, 0.34]);
 
   return (
     <AbsoluteFill style={{ backgroundColor: PALETTE.darkBg }}>
       <Track name="Audio">
-        <AudioBed04
-          musicSrc="audio/bed_04_5min.mp3"
-          voiceSrc={voiceSrc || undefined}
-        />
+        <AudioBed04 musicSrc="audio/bed_04_5min.mp3" voiceClips={audioClips} />
       </Track>
 
       <Track name="Escenas">
-        {/* Acto 1A (0–28s): Gancho Coliseo Velarium */}
-        <Sequence name="Acto 1A - Gancho Coliseo" from={0} durationInFrames={28 * fps}>
-          <LoopedClipStage
-            src="clips/b4_flow_01_coliseo_velarium.mp4"
-            clipDurationSec={8}
+        {/* ACTO 1: Coliseo gancho 50.000 personas + mapa + 3 inventos romanos */}
+        <Sequence from={a1[0].fromFrame} durationInFrames={a1[0].durationFrames}>
+          <DynamicWatercolorShot
+            src="art04/vid04_coliseo_multitud.jpg"
+            rig="zoomIn"
             kicker="BLOQUE 04 · ROMA, HISPANIA Y PATRIMONIO"
             headline="50.000 Personas Evacuadas en 15 Minutos"
-            detail="Año 80 d. C.: ingeniería civil romana al servicio de la vida cotidiana y las grandes ciudades."
-            badgeColor={PALETTE.coral}
+            statBig="80 d. C."
+            statLabel="INGENIERÍA CIVIL"
+            showClio
+            clioQuote="¡Descubre los 3 inventos que cambiaron la arquitectura para siempre!"
+          />
+        </Sequence>
+        <Sequence from={a1[1].fromFrame} durationInFrames={a1[1].durationFrames}>
+          <AntiquityMapFlyover
+            kicker="IMPERIO ROMANO · ROMA E HISPANIA"
+            title="Ciudades Conectadas de Italia a la Península Ibérica"
+            focusIds={["roma", "segovia"]}
+            routePair={["roma", "segovia"]}
+            subtitle="Calzadas, puentes, anfiteatros, basílicas y acueductos al servicio de la vida diaria."
+          />
+        </Sequence>
+        <Sequence from={a1[2].fromFrame} durationInFrames={a1[2].durationFrames}>
+          <SplitShowcaseStage
+            src="art04/sec06_roma_ingenieria.jpg"
+            rig="panLeftToRight"
+            kicker="LA REVOLUCIÓN DE LA CURVA"
+            title="3 Grandes Inventos Romanos"
+            bullets={[
+              { badge: "01 · ARCO DE MEDIO PUNTO", text: "Abre grandes vanos desviando el peso hacia los pilares.", accent: PALETTE.gold },
+              { badge: "02 · BÓVEDAS DE CAÑÓN Y ARISTA", text: "Cubren inmensos interiores sin llenarlos de columnas.", accent: PALETTE.teal },
+              { badge: "03 · HORMIGÓN ROMANO", text: "Material moldeable y duradero para obras colosales.", accent: PALETTE.brand },
+            ]}
           />
         </Sequence>
 
-        {/* Acto 1B (28–55s): Dintel vs Arco SVG */}
-        <Sequence name="Acto 1B - Dintel vs Arco SVG" from={28 * fps} durationInFrames={27 * fps}>
+        {/* ACTO 2: Coliseo y física del arco de medio punto */}
+        <Sequence from={a2[0].fromFrame} durationInFrames={a2[0].durationFrames}>
+          <DynamicWatercolorShot
+            src="art04/vid04_coliseo_multitud.jpg"
+            rig="tilt3DLeft"
+            kicker="MONUMENTO 08 · ANFITEATRO FLAVIO"
+            headline="El Coliseo Romano"
+            statBig="80 ACCESOS"
+            statLabel="ARCOS NUMERADOS"
+            hotspots={[
+              { xPct: 26, yPct: 54, label: "3 pisos de arcos de medio punto", delaySec: 0.4, color: PALETTE.gold },
+              { xPct: 56, yPct: 26, label: "Toldo velarium para el sol", delaySec: 1.5, color: PALETTE.teal },
+            ]}
+          />
+        </Sequence>
+        <Sequence from={a2[1].fromFrame} durationInFrames={a2[1].durationFrames}>
           <ArchPhysicsScene />
         </Sequence>
-
-        {/* Acto 2A (55–88s): Coliseo Arcos y Dovelas */}
-        <Sequence name="Acto 2A - Arcos y Dovelas" from={55 * fps} durationInFrames={33 * fps}>
-          <LoopedClipStage
-            src="clips/b4_flow_02_coliseo_arcos_dovelas.mp4"
-            clipDurationSec={8}
-            kicker="MONUMENTO 08 · ANFITEATRO FLAVIO (ROMA)"
-            headline="El Coliseo y el Arco de Medio Punto"
-            detail="Tres pisos de arcadas superpuestas, 80 accesos numerados (vomitoria) y piedra clave central."
+        <Sequence from={a2[2].fromFrame} durationInFrames={a2[2].durationFrames}>
+          <DynamicWatercolorShot
+            src="art04/sec06_roma_ingenieria.jpg"
+            rig="detailTopLeft"
+            kicker="DOVELAS Y PIEDRA CLAVE"
+            headline="Fachadas Más Altas y Resistentes"
+            detail="El semicírculo repartía la carga permitiendo superponer arcadas monumentales."
             badgeColor={PALETTE.gold}
           />
         </Sequence>
 
-        {/* Acto 2B (88–120s): Modelo 3D Coliseo */}
-        <Sequence name="Acto 2B - Modelo 3D Coliseo" from={88 * fps} durationInFrames={32 * fps}>
-          <LoopedClipStage
-            src="clips/b4_3d_01_coliseo_arcos.mp4"
-            clipDurationSec={5.5}
-            kicker="MODELO 3D REAL · ARQUITECTURA CIVIL"
-            headline="Planta Ovalada y Arcadas Resistentes"
-            detail="El arco permitió abrir grandes vanos sin debilitar los muros monumentales."
-            badgeColor={PALETTE.teal}
-          />
-        </Sequence>
-
-        {/* PAUSA EDPUZZLE #1 (120–125s) */}
-        <Sequence name="Pausa Edpuzzle 1" from={120 * fps} durationInFrames={5 * fps}>
-          <EdpuzzlePauseOverlay
-            pauseNum={1}
-            questionType="Opción múltiple · Edpuzzle"
-            question="¿Cómo se llaman las piezas en forma de cuña del arco de medio punto y qué ventaja estructural aportan?"
-            hint="Piensa en cómo el arco desvía el peso superior frente a una viga horizontal recta."
-          />
-        </Sequence>
-
-        {/* Acto 3A (125–146s): Geometría de Bóvedas */}
-        <Sequence name="Acto 3A - Geometría de Bóvedas" from={125 * fps} durationInFrames={21 * fps}>
+        {/* ACTO 3: Basílica de Majencio y bóvedas */}
+        <Sequence from={a3[0].fromFrame} durationInFrames={a3[0].durationFrames}>
           <VaultGeometryScene />
         </Sequence>
-
-        {/* Acto 3B (146–164s): Interior Basílica de Majencio */}
-        <Sequence name="Acto 3B - Basílica Majencio" from={146 * fps} durationInFrames={18 * fps}>
-          <LoopedClipStage
-            src="clips/b4_flow_03_basilica_majencio.mp4"
-            clipDurationSec={8}
+        <Sequence from={a3[1].fromFrame} durationInFrames={a3[1].durationFrames}>
+          <DynamicWatercolorShot
+            src="art04/sec06_roma_ingenieria.jpg"
+            rig="detailCenterRight"
             kicker="MONUMENTO 09 · FORO ROMANO (312 d. C.)"
             headline="Basílica de Majencio y Constantino"
-            detail="Edificio civil para juicios, administración y comercio cubierto con enormes bóvedas de hormigón."
-            badgeColor={PALETTE.amber}
+            hotspots={[
+              { xPct: 72, yPct: 34, label: "Casetones que aligeran peso", delaySec: 0.4, color: PALETTE.gold },
+              { xPct: 68, yPct: 68, label: "Interior civil para juicios", delaySec: 1.5, color: PALETTE.teal },
+            ]}
+          />
+        </Sequence>
+        <Sequence from={a3[2].fromFrame} durationInFrames={a3[2].durationFrames}>
+          <SplitShowcaseStage
+            src="art04/sec06_roma_ingenieria.jpg"
+            rig="zoomOut"
+            flip
+            kicker="HERENCIA EUROPEA"
+            title="De la Basílica Romana a las Catedrales"
+            bullets={[
+              { badge: "EDIFICIO CIVIL", text: "No era una iglesia: acogía justicia, administración y comercio.", accent: PALETTE.amber },
+              { badge: "CASETONES REHUNDIDOS", text: "Decoraban el techo mientras restaban toneladas de peso.", accent: PALETTE.teal },
+              { badge: "INFLUENCIA DIRECTA", text: "Sus bóvedas inspiraron siglos de arquitectura europea.", accent: PALETTE.gold },
+            ]}
           />
         </Sequence>
 
-        {/* Acto 3C (164–180s): Modelo 3D Corte Basílica */}
-        <Sequence name="Acto 3C - Modelo 3D Bóveda" from={164 * fps} durationInFrames={16 * fps}>
-          <LoopedClipStage
-            src="clips/b4_3d_02_basilica_boveda.mp4"
-            clipDurationSec={5.5}
-            kicker="MODELO 3D REAL · CORTE DIDÁCTICO"
-            headline="Casetones que Aligeran el Peso"
-            detail="Observa el interior de la bóveda de cañón: cada casetón rehundido resta toneladas de carga."
-            badgeColor={PALETTE.teal}
-          />
-        </Sequence>
-
-        {/* PAUSA EDPUZZLE #2 (180–185s) */}
-        <Sequence name="Pausa Edpuzzle 2" from={180 * fps} durationInFrames={5 * fps}>
-          <EdpuzzlePauseOverlay
-            pauseNum={2}
-            questionType="Opción múltiple · Edpuzzle"
-            question="¿Qué diferencia a una bóveda de cañón de una bóveda de arista, y para qué servían los casetones de la Basílica de Majencio?"
-            hint="Recuerda cómo se forman a partir del arco de medio punto y cómo aligeraban el hormigón romano."
-          />
-        </Sequence>
-
-        {/* Acto 4A (185–208s): Construcción Acueducto de Segovia */}
-        <Sequence name="Acto 4A - Segovia Construcción" from={185 * fps} durationInFrames={23 * fps}>
-          <LoopedClipStage
-            src="clips/b4_flow_04_segovia_construccion.mp4"
-            clipDurationSec={8}
-            kicker="MONUMENTO 10 · HISPANIA ROMANA (TRAJANO)"
-            headline="Acueducto de Segovia · +20.000 Sillares"
-            detail="Granito encajado a hueso, sin una sola gota de cemento, formando doble orden de arcos."
-            badgeColor={PALETTE.gold}
-          />
-        </Sequence>
-
-        {/* Acto 4B (208–228s): Agua por gravedad (Specus) */}
-        <Sequence name="Acto 4B - Agua por Gravedad" from={208 * fps} durationInFrames={20 * fps}>
-          <LoopedClipStage
-            src="clips/b4_flow_05_segovia_agua.mp4"
-            clipDurationSec={8}
-            kicker="INGENIERÍA HIDRÁULICA · 15 KM POR GRAVEDAD"
-            headline="El Canal Superior (Specus)"
-            detail="Sin bombas eléctricas ni tuberías modernas: pendiente milimétrica para abastecer fuentes y termas."
+        {/* ACTO 4: Hispania romana y Acueducto de Segovia */}
+        <Sequence from={a4[0].fromFrame} durationInFrames={a4[0].durationFrames}>
+          <DynamicWatercolorShot
+            src="art04/sec07_hispania_segovia.jpg"
+            rig="panLeftToRight"
+            kicker="MONUMENTO 10 · HISPANIA ROMANA"
+            headline="Acueducto de Segovia"
+            statBig="15 KM"
+            statLabel="AGUA POR GRAVEDAD"
             badgeColor={PALETTE.cobalt}
           />
         </Sequence>
-
-        {/* Acto 4C (228–245s): Modelo 3D Segovia */}
-        <Sequence name="Acto 4C - Modelo 3D Segovia" from={228 * fps} durationInFrames={17 * fps}>
-          <LoopedClipStage
-            src="clips/b4_3d_03_acueducto_segovia.mp4"
-            clipDurationSec={5.5}
-            kicker="MODELO 3D REAL · OBRA PÚBLICA EN HISPANIA"
+        <Sequence from={a4[1].fromFrame} durationInFrames={a4[1].durationFrames}>
+          <SegoviaHydraulicScene />
+        </Sequence>
+        <Sequence from={a4[2].fromFrame} durationInFrames={a4[2].durationFrames}>
+          <DynamicWatercolorShot
+            src="art04/sec07_hispania_segovia.jpg"
+            rig="detailTopLeft"
+            kicker="SILLERÍA A HUESO · SIN CEMENTO"
+            headline="+20.000 Bloques de Granito"
+            hotspots={[
+              { xPct: 26, yPct: 50, label: "Canal superior (specus)", delaySec: 0.4, color: PALETTE.cobalt },
+              { xPct: 48, yPct: 72, label: "Doble piso de arcos a hueso", delaySec: 1.5, color: PALETTE.gold },
+            ]}
+          />
+        </Sequence>
+        <Sequence from={a4[3].fromFrame} durationInFrames={a4[3].durationFrames}>
+          <DynamicWatercolorShot
+            src="art04/sec07_hispania_segovia.jpg"
+            rig="tilt3DRight"
+            kicker="OBRAS PÚBLICAS PARA LA CIUDAD"
             headline="Casi 2.000 Años en Pie"
-            detail="La romanización transformó el territorio con infraestructuras al servicio de la vida cotidiana."
+            detail="Fuentes, termas y bienestar diario: la romanización transformó la península ibérica."
             badgeColor={PALETTE.teal}
           />
         </Sequence>
 
-        {/* PAUSA EDPUZZLE #3 (245–250s) */}
-        <Sequence name="Pausa Edpuzzle 3" from={245 * fps} durationInFrames={5 * fps}>
-          <EdpuzzlePauseOverlay
-            pauseNum={3}
-            questionType="Opción múltiple · Edpuzzle"
-            question="¿Qué principio natural permitía que el agua recorriera 15 kilómetros por el Acueducto de Segovia sin bombas eléctricas?"
-            hint="Observa la pendiente constante del canal superior (specus) sobre la doble arquería."
-          />
-        </Sequence>
-
-        {/* Acto 5A (250–268s): Trío Romano 3D */}
-        <Sequence name="Acto 5A - Trío Romano 3D" from={250 * fps} durationInFrames={18 * fps}>
-          <LoopedClipStage
-            src="clips/b4_3d_04_trio_romano_final.mp4"
-            clipDurationSec={5.5}
-            kicker="EL LEGADO DE LA ANTIGÜEDAD SIGUE VIVO"
-            headline="Ocio, Justicia y Agua en Nuestras Ciudades"
-            detail="Desde el Dolmen hasta Segovia: diez monumentos que guardan la memoria colectiva de la humanidad."
+        {/* ACTO 5: 10 Monumentos + Somos Guardianes del Patrimonio + Genially & Wayground */}
+        <Sequence from={a5[0].fromFrame} durationInFrames={a5[0].durationFrames}>
+          <DynamicWatercolorShot
+            src="art04/sec01_portada_patrimonio.jpg"
+            rig="panLeftToRight"
+            kicker="NUESTRA MEMORIA COLECTIVA · 10 MONUMENTOS"
+            headline="Del Dolmen Neolítico a Segovia"
+            detail="Si desaparecieran, perderíamos testimonios irreemplazables de nuestra ciencia, creencias y arte."
             badgeColor={PALETTE.gold}
           />
         </Sequence>
-
-        {/* Acto 5B (268–295s): Manifiesto Guardianes del Patrimonio */}
-        <Sequence name="Acto 5B - Guardianes del Patrimonio" from={268 * fps} durationInFrames={27 * fps}>
+        <Sequence from={a5[1].fromFrame} durationInFrames={a5[1].durationFrames}>
           <SummaryChecklistStage
-            kicker="APARTADO 8 · COMPROMISO CÍVICO Y PATRIMONIAL"
-            title="Somos Guardianes del Patrimonio: ¿Cómo Protegerlo?"
+            kicker="APARTADO 8 · SOMOS GUARDIANES DEL PATRIMONIO"
+            title="Proteger el Patrimonio Está en Nuestras Manos"
             items={[
-              {
-                icon: "⚠️",
-                heading: "Amenazas reales",
-                body: "El paso del tiempo, la contaminación, el abandono, los conflictos y el vandalismo lo deterioran.",
-                accent: PALETTE.coral,
-              },
-              {
-                icon: "🛡️",
-                heading: "Nuestras acciones",
-                body: "Respetar normas al visitar monumentos, no rayar ni ensuciar y valorar su sentido histórico.",
-                accent: PALETTE.teal,
-              },
-              {
-                icon: "⏳",
-                heading: "Misión siguiente",
-                body: "Juega la Línea de Tiempo en Genially (~10 min) y prepárate para el reto Wayground en clase.",
-                accent: PALETTE.gold,
-              },
+              { icon: "⚠️", heading: "5 Amenazas Reales", body: "Paso del tiempo, contaminación, conflictos, abandono e intervenciones inadecuadas.", accent: PALETTE.coral },
+              { icon: "🛡️", heading: "Compromiso Activo", body: "Respetar normas, no rayar ni ensuciar los monumentos y divulgar su valor.", accent: PALETTE.teal },
+              { icon: "⏳", heading: "Siguiente Misión", body: "Juega la Línea de Tiempo en Genially (~10 min) y prepárate para Wayground en clase.", accent: PALETTE.gold },
             ]}
-            footerNote="🛡️ Conservar el patrimonio es permitir que las generaciones futuras también puedan conocerlo y aprender de él."
+            footerNote="🛡️ Conservar el patrimonio es regalar historia a las generaciones futuras."
           />
         </Sequence>
-
-        {/* PAUSA EDPUZZLE #4 (295–300s) */}
-        <Sequence name="Pausa Edpuzzle 4 - Reflexión Final" from={295 * fps} durationInFrames={5 * fps}>
-          <EdpuzzlePauseOverlay
-            pauseNum={4}
-            questionType="Pregunta abierta · Guardianes del Patrimonio"
-            question="Menciona una amenaza real contra el patrimonio arquitectónico y una acción concreta que tú puedes practicar como guardián del patrimonio."
-            hint="Tu respuesta en Edpuzzle abrirá nuestro debate cívico en el aula presencial antes de Wayground."
+        <Sequence from={a5[2].fromFrame} durationInFrames={a5[2].durationFrames}>
+          <DynamicWatercolorShot
+            src="art04/sec08_guardianes_patrimonio.jpg"
+            rig="zoomOut"
+            kicker="¡MISIÓN CUMPLIDA EN LA VIDEOTECA!"
+            headline="Ahora Toca Jugar en Genially y Debatir en Clase"
+            detail="Firma tu Credencial de Guardián en el Cuaderno EVA y supera Crononautas del Patrimonio."
+            badgeColor={PALETTE.brand}
+            showClio
+            clioQuote="¡Nos vemos en Genially y en el reto Wayground! ¡Gracias por viajar conmigo!"
           />
         </Sequence>
       </Track>
 
-      <TopFlippedBar
-        bloqueLabel="BLOQUE 04 · 5 MIN"
-        titulo="Roma, Hispania y Patrimonio"
-        chapters={CHAPTERS_B4}
-      />
-      <DuaCaptionsBar lines={CAPTIONS_B4} />
+      <TopFlippedBar bloqueLabel="BLOQUE 04 · 04MTIC" titulo="Roma, Hispania y Patrimonio" chapters={chapters} />
+      <DuaCaptionsBar lines={captions} />
     </AbsoluteFill>
   );
 };
