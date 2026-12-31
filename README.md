@@ -8,7 +8,7 @@ Repositorio oficial del proyecto grupal de la asignatura **04MTIC · E-learning 
 | :--- | :--- | :--- | :--- |
 | **Fase 1 · Antes de clase (Asíncrono)** | **Web EVA Interactiva** (8 apartados + 10 monumentos 3D + 4 guías con voz) | Chris (Web/3D) y Constanza (Contenidos) | `web_app/` (GitHub Pages) |
 | **Fase 2 · Antes de clase (Asíncrono)** | **4 Vídeos Explicativos (~5 min c/u)** en Remotion + **16 Pausas Edpuzzle** | Chris (Remotion) · Álvaro y Henry (Edpuzzle) | `videos_remotion/` + `web_app/src/data/integraciones.ts` |
-| **Fase 3 · Repaso Gamificado (~10 min)** | **Juego Línea de Tiempo Genially Pro** (*Crononautas del Patrimonio*) | Chris (Genially Pro VIU) | `web_app/src/data/integraciones.ts` |
+| **Fase 3 · Repaso Gamificado (~10 min)** | **Juego Línea de Tiempo Genially Pro** (*Crononautas del Patrimonio*) | Chris (Genially Pro VIU) | [Ver Genially en abierto](https://view.genially.com/6b35a6da7ed18d77d6f962b0) + `integraciones.ts` |
 | **Fase 4 · Aula Presencial Activa** | **Desafío Evaluativo Wayground** + Taller comparado 3D + Debate patrimonial | Rita y Maritza (Wayground) + Docente | `web_app/src/data/integraciones.ts` |
 | **Fundamentación Académica** | **Plantilla Oficial `04MTIC`** (Coomey & Stephenson, Moore, B-Learning/Flipped) | Equipo Grupo 16 | `docs/documento_fundamentacion_04mtic.md` |
 

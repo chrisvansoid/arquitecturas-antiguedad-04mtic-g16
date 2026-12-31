@@ -50,9 +50,9 @@ export const GENIALLY_INTEGRATION = {
   titulo: "Crononautas del Patrimonio · Línea de Tiempo Gamificada",
   duracionEstimada: "10 minutos",
   responsable: "Chris (Genially Pro · Licencia VIU) sobre contenidos de Constanza",
-  shareUrl: "", // Pegar enlace público de Genially Pro (ej: "https://view.genially.com/...")
-  embedUrl: "", // Pegar URL iframe de Genially Pro
-  estado: "en_integracion" as "listo" | "en_integracion",
+  shareUrl: "https://view.genially.com/6b35a6da7ed18d77d6f962b0",
+  embedUrl: "https://view.genially.com/6b35a6da7ed18d77d6f962b0",
+  estado: "listo" as "listo" | "en_integracion",
 };
 
 export const WAYGROUND_INTEGRATION = {

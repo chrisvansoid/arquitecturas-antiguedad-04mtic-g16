@@ -10,3 +10,6 @@ videos_remotion/out/*.mp4
 videos_remotion/public/clips/
 videos_remotion/public/audio/
 videos_remotion/public/images/
+videos_remotion/out/
+videos_remotion/.tmp/
+genially_imagenes/

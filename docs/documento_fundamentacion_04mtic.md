@@ -91,7 +91,7 @@ La reconversión se organiza en **cuatro actividades secuenciadas e interrelacio
 - **Materiales:** Textos didácticos de los 8 apartados (Constanza), 13 modelos `.glb` normalizados (10 monumentos + 3 detalles de capiteles griegos), 4 guías históricos animados con voz en español y controles DUA (`A+/A-`, modo oscuro, silencio de voz).
 - **Instrucciones de realización:** El alumnado accede al enlace público, revisa la hoja de ruta de las 4 fases, recorre los 8 apartados leyendo la pregunta motora y el legado, gira cada modelo 3D marcando los 3 elementos de su lista de observación y asume los 5 compromisos del módulo *Somos Guardianes del Patrimonio*.
 - **Criterios de evaluación:** Compleción de las listas de observación 3D (mínimo 8/10 obras exploradas) y uso correcto del vocabulario técnico en la actividad presencial posterior (`1.2, 3.5, 7.3`).
-- **Enlace público:** `https://chrisvansoid.github.io/arquitecturas-antiguedad-04mtic-g16/` *(pendiente de activar tras publicación del repositorio).*
+- **Enlace público:** https://chrisvansoid.github.io/arquitecturas-antiguedad-04mtic-g16/ *(repositorio abierto: https://github.com/chrisvansoid/arquitecturas-antiguedad-04mtic-g16).*
 
 ### Actividad 2 · Videoteca Flipped Interactiva: 4 Vídeos Explicativos (~5 min) en Remotion + Edpuzzle
 - **Nombre:** *Cápsulas Documentales Interactivas: De la Prehistoria a Hispania Romana*
@@ -111,7 +111,7 @@ La reconversión se organiza en **cuatro actividades secuenciadas e interrelacio
 - **Materiales:** Plantilla editable de línea de tiempo gamificada adaptada a los contenidos de Constanza (Prehistoria, Egipto, Mesopotamia, Grecia, Roma, Hispania y Patrimonio Vivo).
 - **Instrucciones de realización:** Tras completar los vídeos, el estudiante dispone de unos 10 minutos para recorrer las 6 paradas cronológicas, abrir las ventanas emergentes de «¿Sabías qué...?» y resolver los 6 mini-retos hasta desbloquear su sello digital de *Guardián del Patrimonio*.
 - **Criterios de evaluación:** Recorrido íntegro de las 6 paradas cronológicas y superación de al menos 5 de los 6 mini-retos de identificación temporal y arquitectónica (`6.1, 7.2, 7.3`).
-- **Enlace público:** Integrado en la pestaña `#genially` del EVA + enlace público directo de **Genially Pro** *(a pegar tras publicación en Genially).*
+- **Enlace público:** https://view.genially.com/6b35a6da7ed18d77d6f962b0 *(también embebido en abierto dentro de la pestaña `#genially` de la Web EVA: https://chrisvansoid.github.io/arquitecturas-antiguedad-04mtic-g16/#genially).*
 
 ### Actividad 4 · Evaluación Gamificada en Wayground + Taller Presencial Activo
 - **Nombre:** *Desafío Final Wayground y Taller Comparado de Guardianes del Patrimonio*
